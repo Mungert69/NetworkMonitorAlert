@@ -342,7 +342,14 @@ public class EmailProcessor : IEmailProcessor
         }
         try
         {
-            template = File.ReadAllText("./templates/user-message-template.html");
+            var templateName = string.IsNullOrWhiteSpace(emailObj.TemplateName)
+                ? "user-message-template.html"
+                : Path.GetFileName(emailObj.TemplateName);
+            if (!templateName.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+            {
+                templateName = "user-message-template.html";
+            }
+            template = File.ReadAllText(Path.Combine("./templates", templateName));
         }
         catch (Exception e)
         {

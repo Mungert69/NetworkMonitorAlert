@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{EmailTitle}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#f3f4f6;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table width="600" border="0" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:12px;overflow:hidden;">
+          <tr>
+            <td style="background-color:#3b2a63;padding:28px 32px;color:#ffffff;">
+              <img src="{HeaderImageUrl}" alt="{HeaderImageAlt}" style="width:140px;height:auto;display:block;margin-bottom:20px;">
+              <p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d8cff0;">December 2026 &middot; Post-quantum</p>
+              <h1 style="margin:0;font-size:28px;line-height:1.25;font-weight:700;color:#ffffff;">{MainHeading}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;font-size:16px;line-height:1.65;color:#1f2937;">
+              {MainContent}
+              <p style="margin:28px 0 0;">
+                <a href="{ButtonUrl}" style="background-color:#6239AB;color:#ffffff;padding:12px 22px;text-decoration:none;border-radius:6px;display:inline-block;font-weight:700;font-family:Arial,Helvetica,sans-serif;">{ButtonText}</a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#607466;color:#ffffff;padding:16px 32px;font-size:12px;line-height:1.6;">
+              &copy; {CurrentYear} Quantum Network Monitor &middot;
+              <a href="{UnsubscribeUrl}" style="color:#ffffff;text-decoration:underline;">Unsubscribe</a>
+              <br>
+              You are receiving this because you have a Quantum Network Monitor account.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
