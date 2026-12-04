@@ -200,6 +200,16 @@ public class EmailProcessor : IEmailProcessor
         return new EmailUrls(resubscribeUrl, unsubscribeUrl, encryptEmailAddressStr, encryptUserID, verifyUrl, true, "");
     }
 
+    private static int GetGenericEmailDelayMs()
+    {
+        var raw = Environment.GetEnvironmentVariable("GENERIC_EMAIL_DELAY_MS");
+        if (int.TryParse(raw, out var ms) && ms >= 0)
+        {
+            return ms;
+        }
+        return 5000;
+    }
+
     private async Task<ResultObj> SendTemplate(string userId, string email, string subject, string body, EmailUrls urls, bool isBodyHtml = true)
     {
         ResultObj result = new ResultObj();
@@ -385,6 +395,14 @@ public class EmailProcessor : IEmailProcessor
     };
 
         var populatedTemplate = PopulateTemplate(template, contentMap);
+
+        // Keep bulk sends within a provider-friendly rate. The consumer handles
+        // one message at a time, so this paces the SMTP connection itself.
+        var delayMs = GetGenericEmailDelayMs();
+        if (delayMs > 0)
+        {
+            await Task.Delay(delayMs);
+        }
 
         result = await SendTemplate(emailObj.UserInfo!.UserID!, emailObj.UserInfo!.Email!, emailObj.EmailTitle, populatedTemplate, urls);
         return result;
